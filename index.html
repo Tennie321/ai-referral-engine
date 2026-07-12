@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Agency Referral & Growth Engine | Automate Client Referrals</title>
+    <meta name="description" content="Generate complete client referral systems with AI. Personalized referral emails, testimonial forms, 3-tier partner programs, and CSV tracking. Zero dependencies. $14 standalone, $37 bundle.">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', -apple-system, sans-serif; background: #0a0a0f; color: #e0e0e0; line-height: 1.6; overflow-x: hidden; }
+        .bg-gradient { position: fixed; inset: 0; z-index: -1; background: radial-gradient(ellipse at 20% 50%, #0a1628 0%, transparent 50%), radial-gradient(ellipse at 80% 20%, #1a0a2e 0%, transparent 50%), radial-gradient(ellipse at 50% 80%, #0a1a1e 0%, transparent 50%); animation: gradientShift 15s ease infinite; background-size: 200% 200%; }
+        @keyframes gradientShift { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+        .noise { position: fixed; inset: 0; z-index: -1; opacity: 0.03; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E"); pointer-events: none; }
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+        nav { padding: 24px 0; display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-weight: 800; font-size: 1.3rem; background: linear-gradient(135deg, #60a5fa, #a78bfa); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .nav-cta { background: linear-gradient(135deg, #3b82f6, #8b5cf6); color: #fff; padding: 10px 24px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 0.9rem; transition: transform 0.2s, box-shadow 0.2s; }
+        .nav-cta:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(59,130,246,0.3); }
+        .hero { padding: 80px 0 60px; text-align: center; }
+        .hero-badge { display: inline-block; background: rgba(59,130,246,0.1); border: 1px solid rgba(59,130,246,0.2); border-radius: 100px; padding: 6px 16px; font-size: 0.8rem; color: #93c5fd; margin-bottom: 24px; }
+        .hero h1 { font-size: clamp(2.5rem, 6vw, 4rem); font-weight: 900; line-height: 1.1; margin-bottom: 20px; }
+        .hero h1 .gradient { background: linear-gradient(135deg, #60a5fa, #a78bfa, #f472b6); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .hero p { font-size: 1.15rem; color: #94a3b8; max-width: 680px; margin: 0 auto 32px; }
+        .hero-cta { display: inline-flex; align-items: center; gap: 12px; background: linear-gradient(135deg, #3b82f6, #8b5cf6); color: #fff; padding: 16px 36px; border-radius: 12px; text-decoration: none; font-weight: 700; font-size: 1.05rem; transition: transform 0.2s, box-shadow 0.2s; }
+        .hero-cta:hover { transform: translateY(-3px); box-shadow: 0 12px 40px rgba(59,130,246,0.35); }
+        .hero-cta-sub { display: block; font-size: 0.75rem; font-weight: 400; opacity: 0.8; margin-top: 2px; }
+        .hero-stats { display: flex; justify-content: center; gap: 40px; margin-top: 48px; flex-wrap: wrap; }
+        .hero-stat { text-align: center; }
+        .hero-stat-number { font-size: 2rem; font-weight: 800; background: linear-gradient(135deg, #60a5fa, #a78bfa); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .hero-stat-label { font-size: 0.85rem; color: #64748b; margin-top: 4px; }
+        section { padding: 80px 0; }
+        .section-title { text-align: center; margin-bottom: 56px; }
+        .section-title h2 { font-size: clamp(1.8rem, 4vw, 2.5rem); font-weight: 800; margin-bottom: 12px; }
+        .section-title p { color: #94a3b8; max-width: 600px; margin: 0 auto; }
+        .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+        .feature-card { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06); border-radius: 16px; padding: 32px; transition: transform 0.2s, border-color 0.2s; }
+        .feature-card:hover { transform: translateY(-4px); border-color: rgba(59,130,246,0.3); }
+        .feature-icon { font-size: 2rem; margin-bottom: 16px; }
+        .feature-card h3 { font-size: 1.15rem; font-weight: 700; margin-bottom: 8px; }
+        .feature-card p { font-size: 0.9rem; color: #94a3b8; }
+        .demo-terminal { background: #0d1117; border: 1px solid #30363d; border-radius: 12px; overflow: hidden; margin: 40px 0; }
+        .demo-terminal-header { background: #161b22; padding: 12px 16px; display: flex; align-items: center; gap: 8px; border-bottom: 1px solid #30363d; }
+        .demo-terminal-dot { width: 12px; height: 12px; border-radius: 50%; }
+        .demo-terminal-body { padding: 20px; font-family: 'SF Mono', 'Fira Code', monospace; font-size: 0.85rem; line-height: 1.8; overflow-x: auto; }
+        .cmd-prompt { color: #3fb950; }
+        .cmd-output { color: #c9d1d9; }
+        .cmd-comment { color: #8b949e; }
+        .cmd-highlight { color: #58a6ff; }
+        .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; max-width: 700px; margin: 0 auto; }
+        .pricing-card { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 36px; text-align: center; position: relative; transition: transform 0.2s, border-color 0.2s; }
+        .pricing-card:hover { transform: translateY(-4px); }
+        .pricing-card.featured { border-color: rgba(59,130,246,0.4); background: rgba(59,130,246,0.05); }
+        .pricing-badge { position: absolute; top: -12px; left: 50%; transform: translateX(-50%); background: linear-gradient(135deg, #3b82f6, #8b5cf6); color: #fff; padding: 4px 16px; border-radius: 100px; font-size: 0.75rem; font-weight: 600; }
+        .pricing-card h3 { font-size: 1.3rem; font-weight: 700; margin-bottom: 8px; }
+        .pricing-desc { font-size: 0.85rem; color: #94a3b8; margin-bottom: 20px; }
+        .pricing-price { font-size: 2.8rem; font-weight: 900; margin-bottom: 4px; }
+        .pricing-price span { font-size: 1rem; font-weight: 400; color: #64748b; }
+        .pricing-original { color: #64748b; text-decoration: line-through; font-size: 1rem; }
+        .pricing-save { display: inline-block; background: rgba(52,211,153,0.1); color: #34d399; border: 1px solid rgba(52,211,153,0.2); padding: 4px 12px; border-radius: 100px; font-size: 0.75rem; font-weight: 600; margin: 8px 0 20px; }
+        .pricing-features { list-style: none; text-align: left; margin: 24px 0; }
+        .pricing-features li { padding: 8px 0; font-size: 0.9rem; display: flex; align-items: center; gap: 10px; }
+        .pricing-features li::before { content: "✓"; color: #34d399; font-weight: 700; }
+        .pricing-btn { display: inline-block; background: linear-gradient(135deg, #3b82f6, #8b5cf6); color: #fff; padding: 14px 36px; border-radius: 10px; text-decoration: none; font-weight: 700; font-size: 1rem; transition: transform 0.2s, box-shadow 0.2s; width: 100%; }
+        .pricing-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(59,130,246,0.3); }
+        .pricing-btn.outline { background: transparent; border: 1px solid rgba(255,255,255,0.15); }
+        .pricing-btn.outline:hover { border-color: rgba(59,130,246,0.5); }
+        .industries { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin: 32px 0; }
+        .industry-tag { background: rgba(59,130,246,0.08); border: 1px solid rgba(59,130,246,0.15); border-radius: 100px; padding: 8px 20px; font-size: 0.85rem; color: #93c5fd; }
+        .faq-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 20px; max-width: 900px; margin: 0 auto; }
+        .faq-item { background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.06); border-radius: 12px; padding: 24px; }
+        .faq-item h3 { font-size: 1rem; font-weight: 700; margin-bottom: 8px; }
+        .faq-item p { font-size: 0.9rem; color: #94a3b8; }
+        .email-section { text-align: center; padding: 60px 0; }
+        .email-section h2 { font-size: 1.8rem; font-weight: 800; margin-bottom: 12px; }
+        .email-section p { color: #94a3b8; margin-bottom: 28px; }
+        .email-form { display: flex; gap: 12px; max-width: 480px; margin: 0 auto; flex-wrap: wrap; justify-content: center; }
+        .email-form input { flex: 1; min-width: 240px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; padding: 14px 18px; color: #fff; font-size: 0.95rem; outline: none; transition: border-color 0.2s; }
+        .email-form input:focus { border-color: #3b82f6; }
+        .email-form input::placeholder { color: #64748b; }
+        .email-form button { background: linear-gradient(135deg, #3b82f6, #8b5cf6); color: #fff; border: none; padding: 14px 28px; border-radius: 10px; font-weight: 700; font-size: 0.95rem; cursor: pointer; transition: transform 0.2s, box-shadow 0.2s; }
+        .email-form button:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(59,130,246,0.3); }
+        footer { text-align: center; padding: 40px 0; color: #64748b; font-size: 0.85rem; border-top: 1px solid rgba(255,255,255,0.05); }
+        footer a { color: #93c5fd; text-decoration: none; }
+        .cli-cmd { background: #0d1117; border: 1px solid #30363d; border-radius: 8px; padding: 12px 16px; font-family: 'SF Mono', monospace; font-size: 0.85rem; color: #c9d1d9; margin: 8px 0; }
+        @media (max-width: 640px) { .hero-stats { gap: 20px; } .faq-grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+    <div class="bg-gradient"></div>
+    <div class="noise"></div>
+
+    <nav class="container">
+        <div class="logo">Referral Engine</div>
+        <a href="#pricing" class="nav-cta">Get Started →</a>
+    </nav>
+
+    <section class="hero container">
+        <div class="hero-badge">⚡ Zero Dependencies • Python 3.6+ • 8 Industries</div>
+        <h1>Turn Every Client Into a<br><span class="gradient">Referral Machine</span></h1>
+        <p>Generate complete client referral systems in seconds. Personalized emails, testimonial forms, tiered partner programs, legal agreements, and CSV tracking — all from one CLI tool.</p>
+        <a href="#pricing" class="hero-cta">
+            <span>Buy Now — $14<span class="hero-cta-sub">Standalone • Lifetime Access</span></span>
+        </a>
+        <div class="hero-stats">
+            <div class="hero-stat"><div class="hero-stat-number">8</div><div class="hero-stat-label">Industries</div></div>
+            <div class="hero-stat"><div class="hero-stat-number">7</div><div class="hero-stat-label">Email Tones</div></div>
+            <div class="hero-stat"><div class="hero-stat-number">3</div><div class="hero-stat-label">Partner Tiers</div></div>
+            <div class="hero-stat"><div class="hero-stat-number">15</div><div class="hero-stat-label">Checklist Items</div></div>
+        </div>
+    </section>
+
+    <section id="features" class="container">
+        <div class="section-title">
+            <h2>What You Get</h2>
+            <p>Every component you need to systematize client referrals and turn your best customers into your sales team.</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">📧</div>
+                <h3>Referral Request Emails</h3>
+                <p>7 distinct tones (data-driven, professional, energetic, conversational, collaborative, formal, warm) across 8 industries. Personalize and send in 2 minutes.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📝</div>
+                <h3>Testimonial Collection Forms</h3>
+                <p>7 structured questions per client — quantitative, qualitative, and transformation categories. Industry-specific questions for relevant, powerful testimonials.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🏆</div>
+                <h3>3-Tier Partner Program</h3>
+                <p>Associate → Preferred → Elite. Each with escalating commissions, benefits, and requirements. Includes full terms, referral window, payout schedule.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">⚖️</div>
+                <h3>Legal Agreement Clauses</h3>
+                <p>7 ready-to-use clauses covering referral identification, existing relationships, commission calculation, non-exclusivity, confidentiality, termination, and code of conduct.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">✅</div>
+                <h3>Implementation Checklist</h3>
+                <p>15-step actionable checklist from incentive design to attribution tracking. Never miss a step when launching your referral program.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📊</div>
+                <h3>CSV Referral Tracker</h3>
+                <p>17-column tracking template with referral ID, prospect info, pipeline stages, contract values, and commission tracking. Ready for import into any CRM.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="container">
+        <div class="section-title">
+            <h2>See It In Action</h2>
+            <p>Generate a complete referral system with one command.</p>
+        </div>
+        <div class="demo-terminal">
+            <div class="demo-terminal-header">
+                <span class="demo-terminal-dot" style="background:#ff5f56;"></span>
+                <span class="demo-terminal-dot" style="background:#ffbd2e;"></span>
+                <span class="demo-terminal-dot" style="background:#27c93f;"></span>
+                <span style="margin-left:12px;font-size:0.75rem;color:#8b949e;">referral_engine.py — demo</span>
+            </div>
+            <div class="demo-terminal-body">
+                <div><span class="cmd-prompt">$</span> python referral_engine.py generate all --agency "NexusAI" --offer "AI Automation" --sender "Jane" --client "AcmeCorp" --industry saas</div>
+                <div style="margin-top:8px;"><span class="cmd-comment"># Generating complete referral system...</span></div>
+                <div><span class="cmd-output">✅ 📧 Referral email generated (data-driven tone)</span></div>
+                <div><span class="cmd-output">✅ 📝 Testimonial form created (7 questions)</span></div>
+                <div><span class="cmd-output">✅ 🏆 3-tier partner program built</span></div>
+                <div><span class="cmd-output">✅ ⚖️ 7 legal clauses included</span></div>
+                <div><span class="cmd-output">✅ 📊 CSV tracker with 17 columns</span></div>
+                <div style="margin-top:8px;"><span class="cmd-comment"># Output:</span></div>
+                <div><span class="cmd-highlight">📁 referral_system_report.md</span></div>
+                <div><span class="cmd-highlight">📁 referral_tracker_template.csv</span></div>
+                <div><span class="cmd-highlight">📁 referral_system_data.json</span></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="industries" class="container">
+        <div class="section-title">
+            <h2>Works For Any Industry</h2>
+            <p>Pre-built client personas and pain points for 8 major sectors.</p>
+        </div>
+        <div class="industries">
+            <span class="industry-tag">☁️ SaaS</span>
+            <span class="industry-tag">🏥 Healthcare</span>
+            <span class="industry-tag">🏠 Real Estate</span>
+            <span class="industry-tag">🛒 E-commerce</span>
+            <span class="industry-tag">🏢 Digital Agencies</span>
+            <span class="industry-tag">⚖️ Professional Services</span>
+            <span class="industry-tag">🎓 Education</span>
+            <span class="industry-tag">🏨 Hospitality</span>
+        </div>
+    </section>
+
+    <section id="pricing" class="container">
+        <div class="section-title">
+            <h2>Simple Pricing</h2>
+            <p>Start systematizing your referrals today.</p>
+        </div>
+        <div class="pricing-grid">
+            <div class="pricing-card">
+                <h3>Standalone</h3>
+                <div class="pricing-desc">Referral Engine — single product</div>
+                <div class="pricing-price">$14 <span>/ lifetime</span></div>
+                <ul class="pricing-features">
+                    <li>Referral email generator (8 industries)</li>
+                    <li>Testimonial collection forms</li>
+                    <li>Full partner program builder</li>
+                    <li>Legal agreement clauses</li>
+                    <li>CSV tracker template</li>
+                    <li>Markdown + JSON + CSV output</li>
+                    <li>Lifetime updates</li>
+                </ul>
+                <a href="#" class="pricing-btn outline" onclick="alert('Purchase link coming soon. Join the email list below for launch updates!')">Get Started</a>
+            </div>
+            <div class="pricing-card featured">
+                <div class="pricing-badge">Best Value</div>
+                <h3>AI Revenue Toolkit Bundle</h3>
+                <div class="pricing-desc">All 10+ AI agency tools + Referral Engine</div>
+                <div class="pricing-original">$58</div>
+                <div class="pricing-price">$37 <span>/ lifetime</span></div>
+                <div class="pricing-save">Save 36%</div>
+                <ul class="pricing-features">
+                    <li>Everything in Standalone</li>
+                    <li>Cold Email Swipe File PRO (140 templates)</li>
+                    <li>AI SOP Generator</li>
+                    <li>AI Knowledge Base Generator</li>
+                    <li>AI Cold Email Generator</li>
+                    <li>AI Call Script Generator</li>
+                    <li>AI Competitor Battle Cards</li>
+                    <li>AI Customer Success Pack</li>
+                    <li>Lead Scoring Tool</li>
+                    <li>Project Scoping Calculator</li>
+                    <li>+ more tools added weekly</li>
+                </ul>
+                <a href="https://tennie321.github.io/ai-revenue-toolkit/" class="pricing-btn" target="_blank">Get the Bundle →</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="faq" class="container">
+        <div class="section-title">
+            <h2>FAQ</h2>
+        </div>
+        <div class="faq-grid">
+            <div class="faq-item">
+                <h3>Do I need Python experience?</h3>
+                <p>No. Run `python referral_engine.py generate all` and follow the prompts. All output is plain Markdown, CSV, and JSON — copy, paste, and send.</p>
+            </div>
+            <div class="faq-item">
+                <h3>Can I customize the outputs?</h3>
+                <p>Yes! Each component is generated as editable Markdown/CSV. The tool is open Python — modify tones, add industries, or change incentives in the source.</p>
+            </div>
+            <div class="faq-item">
+                <h3>What Python version do I need?</h3>
+                <p>Python 3.6 or higher. No external packages required — uses only the standard library.</p>
+            </div>
+            <div class="faq-item">
+                <h3>Does this work on Windows/Mac/Linux?</h3>
+                <p>Yes. Pure Python with zero dependencies runs on any platform with Python 3.6+.</p>
+            </div>
+            <div class="faq-item">
+                <h3>Can I resell this to my clients?</h3>
+                <p>The AI Revenue Toolkit Bundle includes white-label rights at the Agency tier. Contact us for volume licensing.</p>
+            </div>
+            <div class="faq-item">
+                <h3>How is this different from a CRM referral feature?</h3>
+                <p>CRMs track referrals — this generates the assets to GET referrals. Emails, forms, programs, legal docs, and tracking all in 30 seconds. It's the creation layer that CRMs don't provide.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="email-section container">
+        <h2>Get Early Access & Updates</h2>
+        <p>Be the first to know about new tools, templates, and agency growth strategies.</p>
+        <form class="email-form" onsubmit="alert('Thanks! You\'ll hear from us soon. (Form integration coming soon)'); return false;">
+            <input type="email" placeholder="your@email.com" required>
+            <button type="submit">Subscribe →</button>
+        </form>
+    </section>
+
+    <footer class="container">
+        <p>Part of the <a href="https://tennie321.github.io/ai-revenue-toolkit/" target="_blank">AI Revenue Toolkit</a> ecosystem.</p>
+        <p style="margin-top:8px;">© 2026 — Built by <a href="#">NexusAI</a></p>
+    </footer>
+</body>
+</html>
